@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de Membros Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0a0014;
+    color:#fff;
+}
+.login-screen{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#000,#1a0033,#2d0050);
+}
+.login-screen h1{
+    font-family:'Montserrat',sans-serif;
+    color:#39ff14;
+    margin-bottom:20px;
+}
+.login-screen input{
+    padding:12px;
+    width:250px;
+    border-radius:25px;
+    border:none;
+    margin-bottom:15px;
+    text-align:center;
+}
+.login-screen button{
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    background:#39ff14;
+    font-weight:bold;
+    cursor:pointer;
+}
+.dashboard{display:none;height:100vh;display:flex}
+.sidebar{
+    width:260px;
+    background:#140028;
+    padding:30px 20px;
+}
+.sidebar h2{
+    font-family:'Montserrat',sans-serif;
+    margin-bottom:30px;
+    color:#39ff14;
+}
+.sidebar ul{list-style:none}
+.sidebar li{
+    margin-bottom:20px;
+    cursor:pointer;
+}
+.sidebar li:hover{color:#39ff14}
+.content{
+    flex:1;
+    padding:40px;
+    overflow-y:auto;
+}
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 0 20px rgba(0,0,0,0.7);
+}
+.highlight{color:#39ff14;font-weight:bold}
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+.logout{
+    cursor:pointer;
+    color:#ff4d4d;
+}
+.download-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    border-radius:30px;
+    background:#ffd700;
+    color:#000;
+    font-weight:bold;
+    text-decoration:none;
+}
+</style>
+<script>
+function login(){
+    var senha = document.getElementById('senha').value;
+    if(senha === "VIP297"){
+        document.querySelector('.login-screen').style.display="none";
+        document.querySelector('.dashboard').style.display="flex";
+    } else {
+        alert("Senha incorreta");
+    }
+}
+function logout(){
+    document.querySelector('.dashboard').style.display="none";
+    document.querySelector('.login-screen').style.display="flex";
+}
+</script>
+</head>
+<body><div class="login-screen">
+    <h1>ACESSO ÁREA DE MEMBROS</h1>
+    <input type="password" id="senha" placeholder="Digite sua senha">
+    <button onclick="login()">ENTRAR</button>
+</div><div class="dashboard">
+    <div class="sidebar">
+        <h2>Curso Premium</h2>
+        <ul>
+            <li>📘 Módulo 1 - Introdução</li>
+            <li>📦 Módulo 2 - Compra Real</li>
+            <li>📏 Módulo 3 - Tamanhos</li>
+            <li>💰 Módulo 4 - Taxas</li>
+            <li>✅ Checklist Final</li>
+            <li onclick="logout()" class="logout">🚪 Sair</li>
+        </ul>
+    </div><div class="content">
+    <div class="topbar">
+        <h1>Bem-vindo(a) à Área Premium</h1>
+    </div>
+
+    <div class="card">
+        <h2>MÓDULO 1 - Como Funciona a Importação</h2>
+        Processo completo do pedido até a entrega no Brasil.
+        <br><br>
+        <span class="highlight">Tempo médio:</span> 20 a 35 dias.
+    </div>
+
+    <div class="card">
+        <h2>MÓDULO 2 - Exemplo Real de Compra</h2>
+        Jaqueta €18 + Frete €4 + Envio Brasil R$90 + Possível imposto R$120.
+        <br><br>
+        Custo estimado: R$340.
+    </div>
+
+    <div class="card">
+        <h2>MÓDULO 3 - Tamanhos Europa x Brasil</h2>
+        Sempre conferir medidas em centímetros antes de finalizar compra.
+    </div>
+
+    <div class="card">
+        <h2>MÓDULO 4 - Taxas e Impostos</h2>
+        Importação pode ter até 60% de imposto + ICMS.
+    </div>
+
+    <div class="card">
+        <h2>Material Complementar</h2>
+        <a href="#" class="download-btn">BAIXAR PDF PREMIUM</a>
+    </div>
+
+</div>
+
+</div></body>
+</html>
